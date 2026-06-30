@@ -163,6 +163,18 @@
   .vnav.prev{left:-6px} .vnav.next{right:-6px}
   @media(hover:none){.vnav{display:none}}
 
+  /* İKİMİZ — əsas foto */
+  .featured{position:relative;width:100%;max-width:560px;border-radius:28px;overflow:hidden;
+    border:6px solid #fff;box-shadow:0 24px 64px rgba(15,140,100,.42);
+    transform:translateY(40px);opacity:0;transition:transform .6s,opacity .6s}
+  .featured.in{opacity:1;transform:translateY(0)}
+  .featured img{width:100%;height:auto;display:block}
+  .featured::before{content:"💚";position:absolute;top:12px;right:16px;z-index:2;font-size:1.7rem;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));animation:beat 1.4s ease-in-out infinite}
+  .featured-cap{position:absolute;bottom:0;left:0;right:0;padding:36px 16px 16px;
+    background:linear-gradient(transparent,rgba(7,70,52,.78));color:#fff;
+    font-family:'Pacifico',cursive;font-size:clamp(1.05rem,4.2vw,1.5rem);text-align:center}
+
   /* YAŞIL GÖZLƏR */
   .eyes-card{max-width:680px;width:100%;text-align:center;padding:clamp(30px,7vw,48px) clamp(22px,5vw,34px);border-radius:30px;
     background:radial-gradient(circle at 50% 0%,rgba(47,214,166,.22),rgba(255,255,255,.16));
@@ -346,6 +358,16 @@
       <div class="scroll-cue">Aşağı sürüşdür<span>⌄</span></div>
     </section>
 
+    <!-- İKİMİZ (əsas foto) -->
+    <section>
+      <h2 class="sec-title">Bir də <span class="accent green">ikimiz</span> 💑</h2>
+      <p class="sec-sub">Sən və mən — ən gözəl xatirə 💚</p>
+      <div class="featured" id="featCard">
+        <img src="img/ikimiz.jpeg" alt="İkimiz" loading="lazy">
+        <div class="featured-cap">Səninlə hər an xüsusidir 🌸</div>
+      </div>
+    </section>
+
     <!-- QALEREYA -->
     <section>
       <h2 class="sec-title">Ən gözəl <span class="accent">anlar</span> 📸</h2>
@@ -431,7 +453,6 @@
     "WhatsApp Image 2026-07-01 at 00.25.24.jpeg",
     "WhatsApp Image 2026-07-01 at 00.26.45 (1).jpeg",
     "WhatsApp Image 2026-07-01 at 00.26.45.jpeg",
-    "WhatsApp Image 2026-07-01 at 00.26.46.jpeg",
     "WhatsApp Image 2026-07-01 at 00.31.52.jpeg"
   ];
   const videos=[
@@ -471,18 +492,11 @@
   document.getElementById('vNext').addEventListener('click',()=>vScroll.scrollBy({left:vStep(),behavior:'smooth'}));
 
   /* ====== HERO FOTO DÖVRİYYƏSİ ====== */
+  const FEATURED='ikimiz.jpeg';
   const heroFrame=document.getElementById('heroFrame');
-  let hImgA=document.createElement('img'), hImgB=document.createElement('img');
-  heroFrame.append(hImgA,hImgB);
-  hImgA.src=url(images[0]); hImgA.classList.add('on');
-  let hIdx=0, useA=true;
-  setInterval(()=>{
-    hIdx=(hIdx+1)%images.length;
-    const next=useA?hImgB:hImgA, cur=useA?hImgA:hImgB;
-    next.src=url(images[hIdx]);
-    next.classList.add('on'); cur.classList.remove('on');
-    useA=!useA;
-  },2600);
+  const hImg=document.createElement('img');
+  hImg.src=url(FEATURED); hImg.classList.add('on');
+  heroFrame.append(hImg);
 
   /* ====== LIGHTBOX (oxlar + klaviatura + sürüşdürmə) ====== */
   const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
@@ -501,7 +515,7 @@
 
   /* ====== SCROLL REVEAL ====== */
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.gcard,.vcard,#msgCard,#eyesCard').forEach((el,i)=>{el.style.transitionDelay=(i%6*0.07)+'s';io.observe(el)});
+  document.querySelectorAll('.gcard,.vcard,#eyesCard,.featured').forEach((el,i)=>{el.style.transitionDelay=(i%6*0.07)+'s';io.observe(el)});
 
   /* ====== 3D TILT (yalnız siçanlı cihaz) ====== */
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
