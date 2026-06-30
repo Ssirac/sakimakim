@@ -281,7 +281,8 @@
 
   /* PARTLAYAN BALONLAR */
   #balloonLayer{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
-  .balloon{position:absolute;bottom:-140px;width:clamp(46px,12vw,64px);cursor:pointer;pointer-events:auto;
+  .balloon{position:absolute;bottom:-140px;width:clamp(54px,14vw,68px);cursor:pointer;pointer-events:auto;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
     animation:rise2 linear forwards;transition:transform .1s}
   .balloon:active{transform:scale(.9)}
   .balloon svg{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
@@ -636,7 +637,10 @@
       <ellipse cx="22" cy="22" rx="7" ry="10" fill="rgba(255,255,255,.45)"/>
       <path d="M30 64 l-5 8 h10 z" fill="${col}"/>
       <path d="M30 72 q6 8 0 14" stroke="rgba(120,120,120,.5)" stroke-width="1.5" fill="none"/></svg>`;
-    b.addEventListener('click',e=>{
+    let popped=false;
+    const pop=e=>{
+      if(popped)return; popped=true;
+      e.preventDefault();
       const r=b.getBoundingClientRect();
       playPop();burst(28,r.left+r.width/2,r.top+r.height/2);
       const w=document.createElement('div');w.className='pop';
@@ -644,7 +648,8 @@
       w.style.left=r.left+r.width/2+'px';w.style.top=r.top+r.height/2+'px';
       document.body.appendChild(w);setTimeout(()=>w.remove(),900);
       b.remove();
-    });
+    };
+    b.addEventListener('pointerdown',pop);
     balloonLayer.appendChild(b);
     setTimeout(()=>b.remove(),dur*1000+200);
   }
